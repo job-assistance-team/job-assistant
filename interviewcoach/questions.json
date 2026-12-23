@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "question": "What happens if an abstract class does not have any abstract methods?",
+    "reference": "Nothing goes wrong: it compiles. An abstract class can have zero abstract methods, but it still cannot be instantiated."
+  },
+  {
+    "id": 2,
+    "question": "What is type casting in Java?",
+    "reference": "Widening casting is when a smaller type is changed to a bigger type (for example int to long). Java does this automatically. Narrowing casting is when a bigger type is changed to a smaller type (for example double to int). You must write the cast yourself."
+  },
+  {
+    "id": 3,
+    "question": "What is the difference between final and const in Java?",
+    "reference": "final is used to make a variable that cannot be changed after it gets a value, const is a reserved word in Java, but you do not use it. final can also be used on methods (cannot be overridden) and classes (cannot be extended)"
+  }
+]

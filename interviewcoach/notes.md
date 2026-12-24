@@ -19,3 +19,27 @@ What I noticed:
 - With v1, Qwen wrote "fundamentally incorrect" but still gave 3.
 - With v2, the wrong answer dropped to 1, but the half-right one went up to 4.
 - Only 3 answers, so this is not proof yet.
+
+## 2026-12-23: first evaluation on my test set
+
+Model: qwen3:4b-instruct, temperature 0, prompt v2
+Data: 8 answers to 3 questions, scored by me before Qwen
+
+| # | Answer | Human | Qwen | Error |
+|---|---|---|---|---|
+| 1 | Abstract class needs an abstract method | 0 | 1 | 1 |
+| 2 | Not sure, but it is not a problem | 4 | 3 | 1 |
+| 3 | It is casting the types | 1 | 2 | 1 |
+| 4 | Widening and narrowing, with examples | 5 | 5 | 0 |
+| 5 | Java itself converts int to Integer | 2 | 1 | 1 |
+| 6 | Never seen const | 2 | 4 | 2 |
+| 7 | final means it is final | 0 | 5 | 5 |
+| 8 | const is just a reserved word | 3 | 4 | 1 |
+
+- MAE, Qwen: 1.50
+- MAE, baseline (always answer 2): 1.38
+
+What I noticed:
+- Qwen does not beat the baseline yet.
+- Answer 7 is the biggest mistake: Qwen gave credit for things the candidate never said.
+- Idea (v3): Qwen first writes down what the candidate said, then scores.

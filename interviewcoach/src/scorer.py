@@ -45,31 +45,31 @@ def score_answer(question, reference, answer):
     )
     return Score.model_validate_json(response.message.content)
 
+if __name__ == "__main__":
+    path = Path(__file__).parent.parent / "questions.json"
+    questions = json.loads(path.read_text(encoding="utf-8"))
 
-path = Path(__file__).parent.parent / "questions.json"
-questions = json.loads(path.read_text(encoding="utf-8"))
+    example_question = questions[1]
+    example_answers = [
+        # good: explains both kinds
+        (
+            "Type casting is converting a value from one type to another. "
+            "Widening, like int to long, is automatic. "
+            "Narrowing, like double to int, needs an explicit cast and can lose data."
+        ),
+        # half right: only one kind
+        (
+            "It is when Java automatically converts a smaller type to a bigger one, "
+            "like int to long."
+        ),
+        # wrong
+        "Type casting is when you create a new object from a class.",
+    ]
 
-example_question = questions[1]
-example_answers = [
-    # good: explains both kinds
-    (
-        "Type casting is converting a value from one type to another. "
-        "Widening, like int to long, is automatic. "
-        "Narrowing, like double to int, needs an explicit cast and can lose data."
-    ),
-    # half right: only one kind
-    (
-        "It is when Java automatically converts a smaller type to a bigger one, "
-        "like int to long."
-    ),
-    # wrong
-    "Type casting is when you create a new object from a class.",
-]
-
-for answer in example_answers:
-    score = score_answer(
-        example_question["question"],
-        example_question["reference"],
-        answer,
-    )
-    print(score)
+    for answer in example_answers:
+        score = score_answer(
+            example_question["question"],
+            example_question["reference"],
+            answer,
+        )
+        print(score)

@@ -1,0 +1,42 @@
+[
+  {
+    "question_id": 1,
+    "answer": "Abstract class should have at least one abstract method, so it won't even compile",
+    "human_score": 0
+  },
+  {
+    "question_id": 1,
+    "answer": "I am not sure, but I think it is not a problem, because abstract class is not obligated to have abstract method.",
+    "human_score": 4
+  },
+  {
+    "question_id": 2,
+    "answer": "It is casting the types",
+    "human_score": 1
+  },
+  {
+    "question_id": 2,
+    "answer": "It is changing one data type into another. There are 2 types of casting: Widening and Narrowing. Widening is when we change from smaller type into bigger. Well in such cases we don't loose anything, so it usually happens automatically: byte to short. In case of narrowing we need cast manually, the desired data type might be not able to hold the value: (int) 5.09d.",
+    "human_score": 5
+  },
+  {
+    "question_id": 2,
+    "answer": "It is when java itself converts int to Integer, int to double.",
+    "human_score": 2
+  },
+  {
+    "question_id": 3,
+    "answer": "final is used in java, but const... Hmm I've never seen it. I know that variable might be final(unassignable). I see const in javascript, but now in java",
+    "human_score": 2
+  },
+  {
+    "question_id": 3,
+    "answer": "final means it is final and const means it is constant",
+    "human_score": 0
+  },
+  {
+    "question_id": 3,
+    "answer": "final is used in java, const - not. Final can refer to variable, class or even methods. Const is just reserved word.",
+    "human_score": 3
+  }
+]

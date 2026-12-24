@@ -11,7 +11,7 @@ def load(name):
 
 if __name__ == "__main__":
     questions = {q["id"]: q for q in load("questions.json")}
-    answers = load("answers.json")
+    answers = load("answers_test.json")
 
     errors = []
     for item in answers:

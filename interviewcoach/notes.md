@@ -75,3 +75,21 @@ What I noticed:
 - v3 was designed after seeing these 8 answers, so it must be tested on new ones.
 
 Next: 2 new questions with 8 new answers in `answers_test.json`.
+
+## 2026-12-25: v3 on the test set
+
+Data: 9 new answers to 2 new questions, scored by me before Qwen
+
+| | Old answers | Test set |
+|---|---|---|
+| Qwen v3, MAE | 1.00 | 1.44 |
+| Baseline (always 2), MAE | 1.38 | 1.89 |
+
+Human: 4, 4, 1, 0, 5, 2, 4, 0, 5
+Qwen:  2, 4, 4, 1, 2, 1, 2, 0, 4
+
+- v3 beats the baseline, but is worse than on the old answers.
+- Wrong answers got low scores (1 and 0).
+- Biggest errors (3 points): a short true answer, and a full answer.
+- Idea (v4): separate "is it true?" from "is it complete?".
+- Only 9 answers, so this is a first signal.

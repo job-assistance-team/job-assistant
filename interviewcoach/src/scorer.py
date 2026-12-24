@@ -6,6 +6,7 @@ from pydantic import BaseModel, Field
 
 
 class Score(BaseModel):
+    candidate_said: str
     feedback: str
     correctness: int = Field(ge=0, le=5)
     depth: int = Field(ge=0, le=5)
@@ -15,7 +16,10 @@ SYSTEM_PROMPT = """You grade answers from a Java interview.
 Compare the candidate's answer with the reference answer.
 Trust the reference, not your own memory.
 
-First write one or two sentences of feedback, then give two scores from 0 to 5.
+First, in candidate_said, list only the claims the candidate made. Do not add 
+anything from the reference.
+Then write one or two sentences of feedback based only on those claims.
+Then give two scores from 0 to 5.
 
 correctness:
 0 = completely wrong, off topic, or no answer
@@ -26,7 +30,8 @@ correctness:
 5 = fully correct
 If your feedback says the answer is wrong, correctness must be 0 or 1.
 
-depth: 0 = no explanation, 3 = basic explanation, 5 = covers all key points of the reference."""
+depth: 0 = no explanation, 3 = basic explanation, 5 = covers all key points of the 
+reference."""
 
 
 def score_answer(question, reference, answer):
@@ -44,6 +49,7 @@ def score_answer(question, reference, answer):
         options={"temperature": 0},
     )
     return Score.model_validate_json(response.message.content)
+
 
 if __name__ == "__main__":
     path = Path(__file__).parent.parent / "questions.json"

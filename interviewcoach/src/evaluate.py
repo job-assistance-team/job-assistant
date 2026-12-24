@@ -24,6 +24,7 @@ if __name__ == "__main__":
         errors.append(error)
 
         print(f"human {human}, model {model}, error {error} | item {item['answer'][:50]}")
+        print(f"    SAID: {score.candidate_said}")
         print(f"    {score.feedback}")
 
     mae = sum(errors) / len(errors)

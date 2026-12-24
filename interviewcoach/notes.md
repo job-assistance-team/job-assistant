@@ -43,3 +43,35 @@ What I noticed:
 - Qwen does not beat the baseline yet.
 - Answer 7 is the biggest mistake: Qwen gave credit for things the candidate never said.
 - Idea (v3): Qwen first writes down what the candidate said, then scores.
+
+## 2026-12-24: candidate_said field (v3)
+
+Model: qwen3:4b-instruct, temperature 0
+Data: the same 8 answers, my scores not changed
+
+Problem: Qwen gave credit for things that only the reference says.
+Change: Qwen first writes what the candidate said (`candidate_said`), then feedback, then scores.
+
+| # | Answer | Human | v2 | v3 | Error v2 | Error v3 |
+|---|---|---|---|---|---|---|
+| 1 | Abstract class needs an abstract method | 0 | 1 | 1 | 1 | 1 |
+| 2 | Not sure, but it is not a problem | 4 | 3 | 3 | 1 | 1 |
+| 3 | It is casting the types | 1 | 2 | 1 | 1 | 0 |
+| 4 | Widening and narrowing, with examples | 5 | 5 | 4 | 0 | 1 |
+| 5 | Java itself converts int to Integer | 2 | 1 | 1 | 1 | 1 |
+| 6 | Never seen const | 2 | 4 | 1 | 2 | 1 |
+| 7 | final means it is final | 0 | 5 | 1 | 5 | 1 |
+| 8 | const is just a reserved word | 3 | 4 | 5 | 1 | 2 |
+| | **MAE** | | | | **1.50** | **1.00** |
+
+Baseline (always answer 2): MAE 1.38
+
+What I noticed:
+- v3 beats the baseline, v2 did not.
+- Most of the gain comes from answer 7 (error 5 -> 1).
+- Answers 4 and 8 got slightly worse.
+- `candidate_said` was an almost exact copy of the answer every time, with nothing added from the reference.
+- The feedback still has mistakes. Answer 4: it says byte to short is not standard widening, but it is. Answer 6: it says the candidate called const a reserved word, but they did not.
+- v3 was designed after seeing these 8 answers, so it must be tested on new ones.
+
+Next: 2 new questions with 8 new answers in `answers_test.json`.

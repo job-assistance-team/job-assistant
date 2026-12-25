@@ -8,30 +8,36 @@ from pydantic import BaseModel, Field
 class Score(BaseModel):
     candidate_said: str
     feedback: str
-    correctness: int = Field(ge=0, le=5)
-    depth: int = Field(ge=0, le=5)
+    truth: int = Field(ge=0, le=5)
+    completeness: int = Field(ge=0, le=5)
 
 
 SYSTEM_PROMPT = """You grade answers from a Java interview.
 Compare the candidate's answer with the reference answer.
 Trust the reference, not your own memory.
 
-First, in candidate_said, list only the claims the candidate made. Do not add 
-anything from the reference.
+First, in candidate_said, list only the claims the candidate made.
+Do not add anything from the reference.
 Then write one or two sentences of feedback based only on those claims.
-Then give two scores from 0 to 5.
+Then give two separate scores from 0 to 5.
 
-correctness:
-0 = completely wrong, off topic, or no answer
-1 = mostly wrong, with one small correct detail
+truth: is what the candidate said true? Ignore what is missing.
+0 = all wrong, or says nothing real
+1 = almost all wrong
 2 = more wrong than right
-3 = about half of the reference is covered, no serious mistakes
-4 = correct, with a small gap or mistake
-5 = fully correct
-If your feedback says the answer is wrong, correctness must be 0 or 1.
+3 = mostly true, one real mistake
+4 = one tiny mistake
+5 = everything is true
 
-depth: 0 = no explanation, 3 = basic explanation, 5 = covers all key points of the 
-reference."""
+completeness: how much of the reference did the candidate cover?
+0 = nothing
+1 = only touches the topic
+2 = one main point
+3 = about half
+4 = one small point missing
+5 = all the main points
+
+A short answer can have high truth and low completeness."""
 
 
 def score_answer(question, reference, answer):

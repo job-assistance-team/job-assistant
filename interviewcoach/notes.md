@@ -93,3 +93,24 @@ Qwen:  2, 4, 4, 1, 2, 1, 2, 0, 4
 - Biggest errors (3 points): a short true answer, and a full answer.
 - Idea (v4): separate "is it true?" from "is it complete?".
 - Only 9 answers, so this is a first signal.
+
+## 2026-12-25: separate truth and completeness (v4)
+
+Data: the same 9 answers from answers_test.json, now used as validation data.
+I added the truth and completeness scores after seeing the v3 results.
+
+| | Qwen v4, MAE | Baseline (median), MAE |
+|---|---|---|
+| truth | 1.11 | 1.78 |
+| completeness | 1.22 | 1.89 |
+
+Truth, human:        4, 5, 3, 0, 5, 1, 5, 0, 5
+Truth, Qwen:         3, 5, 4, 1, 2, 2, 2, 0, 5
+Completeness, human: 3, 4, 0, 0, 5, 1, 4, 0, 5
+Completeness, Qwen:  2, 4, 2, 2, 3, 2, 2, 0, 4
+
+- v4 beats the baseline on both scores.
+- Not directly comparable with v3 (1.44), because the scores are different.
+- Qwen still lowers truth when something is missing.
+- Qwen gives completeness 2 even when nothing is covered.
+- Idea (v5): split the reference into key points and let the code count them.

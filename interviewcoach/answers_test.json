@@ -2,46 +2,64 @@
   {
     "question_id": 4,
     "answer": "Spring boot creates and configures beans based on dependencies on classpath. I think it is located in auto_configuration folder in a final jar. If you define beans then Spring boot will use them instead.",
-    "human_score": 4
+    "human_score": 4,
+    "human_truth": 4,
+    "human_completeness": 3
   },
   {
     "question_id": 4,
     "answer": "In plain Spring you have to define and configure beans manually, Spring boot does it for you. It uses some default configuration for bean creation. Thanks to that developers can focus on business logic, instead of boilerplate configuring",
-    "human_score": 4
+    "human_score": 4,
+    "human_truth": 5,
+    "human_completeness": 4
   },
   {
     "question_id": 4,
     "answer": "Spring boot automatically configures beans, this is called autoconfiguration",
-    "human_score": 1
+    "human_score": 1,
+    "human_truth": 3,
+    "human_completeness": 0
   },
   {
     "question_id": 4,
     "answer": "Spring boot uses interfaces on autoconfiguration. So autoconfiguration is implementing those interfaces",
-    "human_score": 0
+    "human_score": 0,
+    "human_truth": 0,
+    "human_completeness": 0
   },
   {
     "question_id": 4,
     "answer": "Spring boot configures beans with configuration properties defined in application.properties(or yaml). For example if there is spring data library on classpath as dependency, it will create DataSource bean with given properties. If you didn't supply your own bean, it will create default beans, but if you do then Spring will usually use your beans.",
-    "human_score": 5
+    "human_score": 5,
+    "human_truth": 5,
+    "human_completeness": 5
   },
   {
     "question_id": 5,
     "answer": "Merge is faster and it is atomic",
-    "human_score": 2
+    "human_score": 2,
+    "human_truth": 1,
+    "human_completeness": 1
   },
   {
     "question_id": 5,
     "answer": "Merge is first of all more concise. Beside that merge method of concurrenthashmap also atomic, but in usual hashmap it is not atomic.",
-    "human_score": 4
+    "human_score": 4,
+    "human_truth": 5,
+    "human_completeness": 4
   },
   {
     "question_id": 5,
     "answer": "Merge method is used to find the max integer key",
-    "human_score": 0
+    "human_score": 0,
+    "human_truth": 0,
+    "human_completeness": 0
   },
   {
     "question_id": 5,
     "answer": "Merge() method looks for a key, if it is present, then it merges the value by given function, otherwise it puts key with the value. So it is first of all more concise. Beside that in ConcurrentHashMap merge() is atomic.",
-    "human_score": 5
+    "human_score": 5,
+    "human_truth": 5,
+    "human_completeness": 5
   }
 ]

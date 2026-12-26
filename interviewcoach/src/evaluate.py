@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 from statistics import median
 
-from scorer import score_answer
+from scorer import check_point, completeness_score, score_answer
 
 ROOT = Path(__file__).parent.parent
 
@@ -22,15 +22,25 @@ if __name__ == "__main__":
         q = questions[item["question_id"]]
         score = score_answer(q["question"], q["reference"], item["answer"])
 
+        points = q["key_points"]
+        checks = [check_point(q["question"], p, item["answer"]) for p in points]
+        model_scores = {
+            "truth": score.truth,
+            "completeness": completeness_score(checks)
+        }
+
         print(f"\n{item['answer'][:50]}")
         for name in errors:
             human = item[f"human_{name}"]
-            model = getattr(score, name)
+            model = model_scores[name]
+
             error = abs(human - model)
             humans[name].append(human)
             errors[name].append(error)
             print(f"    {name}: human {human}, model {model}, error {error}")
         print(f"    {score.feedback}")
+        for point, check in zip(points, checks):
+            print(f"    [{check.mentioned}] {point} | {check.quote}")
 
     for name in errors:
         mae = sum(errors[name]) / len(errors[name])

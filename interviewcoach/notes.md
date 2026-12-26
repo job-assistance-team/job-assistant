@@ -114,3 +114,21 @@ Completeness, Qwen:  2, 4, 2, 2, 3, 2, 2, 0, 4
 - Qwen still lowers truth when something is missing.
 - Qwen gives completeness 2 even when nothing is covered.
 - Idea (v5): split the reference into key points and let the code count them.
+
+## 2026-12-26: key points for completeness (v5)
+
+Data: the same 9 answers (validation data). Qwen answers yes/no for each
+key point, and Python calculates 5 * covered / total.
+
+| | v4, MAE | v5, MAE | Baseline, MAE |
+|---|---|---|---|
+| truth | 1.11 | 1.11 | 1.78 |
+| completeness | 1.22 | 1.15 | 1.89 |
+
+Completeness, human: 3, 4, 0, 0, 5, 1, 4, 0, 5
+Completeness, v5:    3.3, 3.3, 1.7, 0, 3.3, 0, 1, 0, 3
+
+- Only a small improvement, could be luck with 9 answers.
+- Most yes/no answers are right. "More concise" was missed twice.
+- My scores are an overall impression, the code counts points equally.
+- Question 4 has two ideas in one key point.

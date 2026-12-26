@@ -57,6 +57,40 @@ def score_answer(question, reference, answer):
     return Score.model_validate_json(response.message.content)
 
 
+class PointCheck(BaseModel):
+    quote: str
+    mentioned: bool
+
+
+POINT_PROMPT = """You check one key point in an interview answer.
+In quote, copy the words from the answer that expresses the key point.
+If there are none, leave quote empty.
+Then set mentioned to true only if the answer expresses the key point.
+Different words with the same meaning are fine.
+"""
+
+
+def check_point(question, point, answer):
+    response = ollama.chat(
+        model="qwen3:4b-instruct",
+        messages=[
+            {"role": "system", "content": POINT_PROMPT},
+            {
+                "role": "user",
+                "content": f"Question: {question}\nKey point: {point}\n"
+                           f"Answer: {answer}",
+            },
+        ],
+        format=PointCheck.model_json_schema(),
+        options={"temperature": 0}
+    )
+    return PointCheck.model_validate_json(response.message.content)
+
+def completeness_score(checks):
+    covered = sum(check.mentioned for check in checks)
+    return 5 * covered / len(checks)
+
+
 if __name__ == "__main__":
     path = Path(__file__).parent.parent / "questions.json"
     questions = json.loads(path.read_text(encoding="utf-8"))

@@ -17,11 +17,23 @@
   {
     "id": 4,
     "question": "What is auto-configuration in Spring Boot?",
-    "reference": "Spring Boot automatically creates and configures beans based on the dependencies on the classpath and the application's properties. For example, if a database driver and Spring JDBC are present, it can configure a DataSource bean. In plain Spring, developers configure such beans themselves. If you define your own bean, Spring Boot usually uses yours instead."
+    "reference": "Spring Boot automatically creates and configures beans based on the dependencies on the classpath and the application's properties. For example, if a database driver and Spring JDBC are present, it can configure a DataSource bean. In plain Spring, developers configure such beans themselves. If you define your own bean, Spring Boot usually uses yours instead.",
+    "key_points": [
+      "Spring Boot automatically creates beans. It decides based on the dependencies on the classpath and the application's properties.",
+      "In plain Spring, developers configure such beans themselves",
+      "Developers can redefine those beans"
+    ]
   },
   {
     "id": 5,
     "question": "What does the merge() method of Map do, and what are its advantages?",
-    "reference": "merge(key, value, function) puts the value if the key is missing, otherwise it combines the old and new values with the function. If the function returns null, the key is removed. It replaces manual checks and updates with one line, for example when counting words. It is atomic in ConcurrentHashMap, but not in HashMap."
+    "reference": "merge(key, value, function) puts the value if the key is missing, otherwise it combines the old and new values with the function. If the function returns null, the key is removed. It replaces manual checks and updates with one line, for example when counting words. It is atomic in ConcurrentHashMap, but not in HashMap.",
+    "key_points": [
+      "If the key is missing, it puts the value",
+      "If the key exists, it combines the old and new values with the function",
+      "If the function returns null, the key is removed",
+      "It replaces manual checks and updates with one line",
+      "It is atomic in ConcurrentHashMap, but not in HashMap"
+    ]
   }
 ]

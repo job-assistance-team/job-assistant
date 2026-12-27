@@ -132,3 +132,10 @@ Completeness, v5:    3.3, 3.3, 1.7, 0, 3.3, 0, 1, 0, 3
 - Most yes/no answers are right. "More concise" was missed twice.
 - My scores are an overall impression, the code counts points equally.
 - Question 4 has two ideas in one key point.
+
+## 2026-12-27: Qwen's point checks vs my labels
+
+- Accuracy: 38 of 40 = 95% (always "no" = 62%).
+- Both mistakes: "more concise" not accepted as "replaces manual checks and updates with one line".
+- Completeness MAE with weights: 0.90 with my points, 1.04 with Qwen's points.
+- Probably too optimistic: the labels were drafted by Claude, which had seen Qwen's earlier answers.

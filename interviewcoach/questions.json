@@ -23,6 +23,12 @@
       "It decides based on the dependencies on the classpath and the application's properties",
       "In plain Spring, developers configure such beans themselves",
       "Developers can redefine those beans"
+    ],
+    "weights": [
+      1,
+      2,
+      2,
+      1
     ]
   },
   {
@@ -35,6 +41,13 @@
       "If the function returns null, the key is removed",
       "It replaces manual checks and updates with one line",
       "It is atomic in ConcurrentHashMap, but not in HashMap"
+    ],
+    "weights": [
+      2,
+      2,
+      1,
+      1,
+      2
     ]
   }
 ]

@@ -19,7 +19,8 @@
     "question": "What is auto-configuration in Spring Boot?",
     "reference": "Spring Boot automatically creates and configures beans based on the dependencies on the classpath and the application's properties. For example, if a database driver and Spring JDBC are present, it can configure a DataSource bean. In plain Spring, developers configure such beans themselves. If you define your own bean, Spring Boot usually uses yours instead.",
     "key_points": [
-      "Spring Boot automatically creates beans. It decides based on the dependencies on the classpath and the application's properties.",
+      "Spring Boot automatically creates beans",
+      "It decides based on the dependencies on the classpath and the application's properties",
       "In plain Spring, developers configure such beans themselves",
       "Developers can redefine those beans"
     ]

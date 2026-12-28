@@ -1,0 +1,142 @@
+[
+  {
+    "question_id": 6,
+    "answer": "It is how functional programming is implemented in Java. You use arrows and arguments, it is concise, handy.",
+    "human_score": 1,
+    "human_truth": 3,
+    "human_completeness": 1,
+    "human_points": [
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  {
+    "question_id": 6,
+    "answer": "It is related to functional interfaces, I mean it is the implementation of functional interfaces. Somehow it generates implementation on runtime and we can use it. As I know it is faster than anonymous classes.",
+    "human_score": 1,
+    "human_truth": 3,
+    "human_completeness": 2,
+    "human_points": [
+      true,
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  {
+    "question_id": 6,
+    "answer": "Well, it is concise way of defining some action. I prefer them to anonymous classes. They implement functional interfaces.",
+    "human_score": 3,
+    "human_truth": 5,
+    "human_completeness": 3,
+    "human_points": [
+      false,
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  {
+    "question_id": 6,
+    "answer": "They were introduced in Java 8. In my opinion it is like functional programming in java. You define some behavior base ond some data in such concise and clear way.",
+    "human_score": 4,
+    "human_truth": 5,
+    "human_completeness": 4,
+    "human_points": [
+      false,
+      true,
+      true,
+      false,
+      true
+    ]
+  },
+  {
+    "question_id": 6,
+    "answer": "It is nameless function. It implements Function interface, that is why it related to functional programming in java.",
+    "human_score": 1,
+    "human_truth": 1,
+    "human_completeness": 1,
+    "human_points": [
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "question_id": 7,
+    "answer": "String is mutable, because we have repace() method in string. It is was done so because of flexibility.",
+    "human_score": 0,
+    "human_truth": 0,
+    "human_completeness": 0,
+    "human_points": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "question_id": 7,
+    "answer": "String is immutable in Java. Because of immutability String pool is possible, sensitive data holding in string is immutable, it is safe on multithread environment, good for hashmap keys.",
+    "human_score": 5,
+    "human_truth": 5,
+    "human_completeness": 5,
+    "human_points": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "question_id": 7,
+    "answer": "It is immutable, because of that it is fast in java. Well, honestly I don't know why, I think it would be better if it was mutable. We could easily change it.",
+    "human_score": 1,
+    "human_truth": 1,
+    "human_completeness": 1,
+    "human_points": [
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "question_id": 7,
+    "answer": "StringBuilder is mutable, we use it to bypass String limitations. Just use StringBuilder instead, man.",
+    "human_score": 0,
+    "human_truth": 0,
+    "human_completeness": 0,
+    "human_points": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "question_id": 7,
+    "answer": "Yes, immutable. Why? Well so we can guarantee that your password will not change. So it is for safety reasons.",
+    "human_score": 1,
+    "human_truth": 1,
+    "human_completeness": 1,
+    "human_points": [
+      true,
+      false,
+      true,
+      false,
+      false
+    ]
+  }
+]

@@ -162,3 +162,20 @@ Weights: 2 = must say it, 1 = nice extra. Chosen by meaning, not by fitting the 
 - 0 = none
 - Extras can't replace a missing must-have point.
 - I score new answers before I see any result from Qwen or the formula.
+
+## 2026-12-28: final test on new questions
+
+Data: 10 new answers to questions 6 and 7. I labelled and committed them before Qwen saw them.
+Prompts, weights and formula were not changed.
+
+| | Scorer | Baseline |
+|---|---|---|
+| truth, MAE | 0.80 | 1.80 |
+| completeness, MAE | 0.87 | 1.20 |
+| yes/no accuracy | 88% (44 of 50) | 68% |
+
+- The scorer beats the baseline on new questions. Only 10 answers, so it's a good sign, not proof.
+- With my own yes/no labels, completeness MAE is 0.61: Qwen's mistakes add 0.26.
+- Qwen avoids extreme truth scores: my 5s became 4, my 1s became 2 or 3.
+- Key points must be neither too narrow ("file paths or URLs") nor too vague.
+- Missing rule: how to score truth for true but off-topic answers.

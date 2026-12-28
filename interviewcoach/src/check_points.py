@@ -7,7 +7,7 @@ if __name__ == "__main__":
     total = 0
     errors = []
 
-    for answer in load("answers_test.json"):
+    for answer in load("answers_final.json"):
         q = questions[answer["question_id"]]
         print(f"\n{answer['answer'][:50]}")
         model_points = []

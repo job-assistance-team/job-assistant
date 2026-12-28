@@ -5,7 +5,7 @@ from scorer import check_point, score_answer
 
 if __name__ == "__main__":
     questions = {q["id"]: q for q in load("questions.json")}
-    answers = load("answers_test.json")
+    answers = load("answers_final.json")
 
     humans = {"truth": [], "completeness": []}
     errors = {"truth": [], "completeness": []}

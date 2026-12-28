@@ -49,5 +49,43 @@
       1,
       2
     ]
+  },
+  {
+    "id": 6,
+    "question": "Tell me about lambda expressions.",
+    "reference": "Introduced in Java 8, a lambda expression is an anonymous function — a concise block of code with parameters and a body, that allows us to treat functionality as a method argument or pass code as data. Under the hood, a lambda is an implementation of a Functional Interface (an interface with a single abstract method), which enables functional programming patterns and powers the Java Streams API",
+    "key_points": [
+      "Anonymous, nameless function",
+      "Introduced in Java 8",
+      "Lets you treat behavior as data by passing code into methods",
+      "Implements a functional interface",
+      "Enables functional programming"
+    ],
+    "weights": [
+      2,
+      1,
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": 7,
+    "question": "Is String immutable in Java and why?",
+    "reference": "A String cannot be changed after it is created. This makes the String pool possible: equal literals can safely share one object. It is safer, because values like file paths or URLs cannot change after they are checked. Strings are thread-safe without synchronization. They are also good HashMap keys, because their hash code never changes.",
+    "key_points": [
+      "String is immutable",
+      "Makes String pool possible",
+      "Values like file paths or URLs cannot change after they are checked",
+      "Thread safe without synchronization",
+      "Good HashMap keys, because hash code never changes"
+    ],
+    "weights": [
+      2,
+      2,
+      1,
+      2,
+      1
+    ]
   }
 ]

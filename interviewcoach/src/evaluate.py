@@ -1,15 +1,7 @@
-import json
-from pathlib import Path
 from statistics import median
 
-from scorer import check_point, completeness_score, score_answer
-
-ROOT = Path(__file__).parent.parent
-
-
-def load(name):
-    return json.loads((ROOT / name).read_text(encoding="utf-8"))
-
+from formula import load, weighted_score
+from scorer import check_point, score_answer
 
 if __name__ == "__main__":
     questions = {q["id"]: q for q in load("questions.json")}
@@ -24,9 +16,10 @@ if __name__ == "__main__":
 
         points = q["key_points"]
         checks = [check_point(q["question"], p, item["answer"]) for p in points]
+        mentioned = [check.mentioned for check in checks]
         model_scores = {
             "truth": score.truth,
-            "completeness": completeness_score(checks)
+            "completeness": weighted_score(mentioned, q["weights"])
         }
 
         print(f"\n{item['answer'][:50]}")
@@ -37,7 +30,7 @@ if __name__ == "__main__":
             error = abs(human - model)
             humans[name].append(human)
             errors[name].append(error)
-            print(f"    {name}: human {human}, model {model}, error {error}")
+            print(f"    {name}: human {human}, model {model:.2f}, error {error:.2f}")
         print(f"    {score.feedback}")
         for point, check in zip(points, checks):
             print(f"    [{check.mentioned}] {point} | {check.quote}")

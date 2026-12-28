@@ -139,3 +139,26 @@ Completeness, v5:    3.3, 3.3, 1.7, 0, 3.3, 0, 1, 0, 3
 - Both mistakes: "more concise" not accepted as "replaces manual checks and updates with one line".
 - Completeness MAE with weights: 0.90 with my points, 1.04 with Qwen's points.
 - Probably too optimistic: the labels were drafted by Claude, which had seen Qwen's earlier answers.
+
+## 2026-12-28: weighted formula in evaluate.py
+
+Data: the same 9 answers (validation data).
+Weights: 2 = must say it, 1 = nice extra. Chosen by meaning, not by fitting the scores.
+
+| | v5, equal weights | v5, weighted | Baseline |
+|---|---|---|---|
+| completeness, MAE | 1.15 | 1.04 | 1.89 |
+| truth, MAE | 1.11 | 1.11 | 1.78 |
+
+- Small improvement, could be luck with 9 answers.
+- Biggest truth errors: two answers, I gave 5, Qwen gave 2.
+- Qwen lowers truth for missing content and contradicts itself.
+- Idea: check every claim separately, let the code compute truth.
+
+## Scoring rule for new answers (completeness)
+
+- 5 = all the must-have points
+- 3 = about half of them
+- 0 = none
+- Extras can't replace a missing must-have point.
+- I score new answers before I see any result from Qwen or the formula.

@@ -86,10 +86,6 @@ def check_point(question, point, answer):
     )
     return PointCheck.model_validate_json(response.message.content)
 
-def completeness_score(checks):
-    covered = sum(check.mentioned for check in checks)
-    return 5 * covered / len(checks)
-
 
 if __name__ == "__main__":
     path = Path(__file__).parent.parent / "questions.json"

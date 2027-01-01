@@ -179,3 +179,11 @@ Prompts, weights and formula were not changed.
 - Qwen avoids extreme truth scores: my 5s became 4, my 1s became 2 or 3.
 - Key points must be neither too narrow ("file paths or URLs") nor too vague.
 - Missing rule: how to score truth for true but off-topic answers.
+
+## 2026-12-30: practice mode
+
+- practice.py asks a random question, scores the answer and shows the missed points.
+- Map.merge: truth 3, fair score 5. Completeness 3.8, fair score 4.4.
+- Lambdas: truth 2, fair score about 4. Completeness 4.3 is fair.
+- Qwen punished my English ("8 java"), but missed a real mistake about LambdaMetafactory.
+- It can't reliably check facts that are not in the reference.
